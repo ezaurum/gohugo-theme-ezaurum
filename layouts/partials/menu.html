@@ -5,6 +5,12 @@
         <a href="{{ .RelPermalink }}"{{ if or (eq $current .) ($current.IsDescendant .) }} aria-current="page"{{ end }}>{{ partial "section-name" .Section }}</a>
         {{ end }}
     {{ end }}
+    {{ range slice "series" "categories" "tags" }}
+        {{ $plural := . }}
+        {{ with site.GetPage (printf "/%s" .) }}
+        <a href="{{ .RelPermalink }}"{{ if and (in (slice "taxonomy" "term") $current.Kind) (eq $current.Data.Plural $plural) }} aria-current="page"{{ end }}>{{ partial "taxonomy-name" $plural }}</a>
+        {{ end }}
+    {{ end }}
     {{ range where site.RegularPages "Type" "page" }}
         <a href="{{ .RelPermalink }}"{{ if eq $current . }} aria-current="page"{{ end }}>{{ .Title }}</a>
     {{ end }}

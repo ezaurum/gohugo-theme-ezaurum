@@ -134,6 +134,14 @@ h1, h2, h3, h4 { line-height: 1.35; letter-spacing: -0.015em; }
     font-size: .8rem;
 }
 
+.post-list .term {
+    margin-left: .5rem;
+    color: var(--muted);
+    font-size: .8rem;
+    white-space: nowrap;
+}
+.post-list .term:hover { color: var(--accent); }
+
 .year {
     font-size: 1.1rem;
     color: var(--muted);

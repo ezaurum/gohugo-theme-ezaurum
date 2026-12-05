@@ -1,3 +1,4 @@
+{{- if .IsHome }}{{ partialCached "checks.html" . }}{{ end -}}
 <!DOCTYPE html>
 <html lang='{{ site.Language.Lang | default "ko" }}'>
 <head>

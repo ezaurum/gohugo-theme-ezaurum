@@ -1,0 +1,35 @@
+{{- /* Build-time content checks. Each problem fails the build with errorf.
+       1. A taxonomy term written with spellings that map to the same URL
+          (e.g. "Go" and "go"): Hugo would pick one at random per build.
+       2. Two pages that render to the same URL: only one would be published. */ -}}
+{{- $seen := newScratch -}}
+{{- range $plural, $_ := site.Taxonomies -}}
+    {{- range site.RegularPages -}}
+        {{- $file := "" }}{{ with .File }}{{ $file = .Path }}{{ end -}}
+        {{- with index .Params $plural -}}
+            {{- $terms := . -}}
+            {{- if not (reflect.IsSlice .) }}{{ $terms = slice . }}{{ end -}}
+            {{- range $terms -}}
+                {{- $term := string . -}}
+                {{- $key := printf "%s/%s" $plural ($term | urlize | lower) -}}
+                {{- with $seen.Get $key -}}
+                    {{- if ne .term $term -}}
+                        {{- errorf "%s: %q (%s) and %q (%s) are the same term. Use one spelling." $plural .term .file $term $file -}}
+                    {{- end -}}
+                {{- else -}}
+                    {{- $seen.Set $key (dict "term" $term "file" $file) -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- range site.RegularPages -}}
+    {{- $file := "" }}{{ with .File }}{{ $file = .Path }}{{ end -}}
+    {{- $url := .RelPermalink -}}
+    {{- $key := printf "url:%s" $url -}}
+    {{- with $seen.Get $key -}}
+        {{- errorf "%s and %s both render to %s. Give one a url in its front matter." . $file $url -}}
+    {{- else -}}
+        {{- $seen.Set $key $file -}}
+    {{- end -}}
+{{- end -}}
