@@ -128,18 +128,13 @@ h1, h2, h3, h4 { line-height: 1.35; letter-spacing: -0.015em; }
 .post-list a { color: var(--text); }
 .post-list a:hover { color: var(--accent); }
 
-.post-list .section {
-    margin-left: .5rem;
-    color: var(--muted);
+.post-list .terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 .6rem;
     font-size: .8rem;
 }
-
-.post-list .term {
-    margin-left: .5rem;
-    color: var(--muted);
-    font-size: .8rem;
-    white-space: nowrap;
-}
+.post-list .section, .post-list .term { color: var(--muted); }
 .post-list .term:hover { color: var(--accent); }
 
 .year {
