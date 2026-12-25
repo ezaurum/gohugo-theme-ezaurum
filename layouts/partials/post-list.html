@@ -1,14 +1,21 @@
-{{/* Context: dict "pages" <pages> "section" <bool: show section label> */}}
+{{/* Context: dict "pages" <pages> "section" <bool: show section label, except for plain posts> */}}
 <ul class="post-list">
 {{ range .pages }}
+    {{- $section := partial "section-name" .Section }}
+    {{- $shown := slice }}
     <li>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
         <div>
             <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            <div class="terms">{{ if $.section }}<span class="section">{{ partial "section-name" .Section }}</span>{{ end }}
-            {{- $section := partial "section-name" .Section }}
-            {{- range .GetTerms "categories" }}{{ if not (and $.section (eq .LinkTitle $section)) }}<a class="term" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
-            {{- range .GetTerms "series" }}<a class="term" href="{{ .RelPermalink }}">시리즈 {{ .LinkTitle }}</a>{{ end }}</div>
+            <div class="terms">
+                {{- if and $.section (ne .Section "post") }}{{ $shown = $shown | append (string $section) }}<span class="section">{{ $section }}</span>{{ end }}
+                {{- $page := . }}
+                {{- range slice "categories" "series" }}
+                    {{- range $page.GetTerms . }}
+                        {{- if not (in $shown .LinkTitle) }}{{ $shown = $shown | append .LinkTitle }}<a class="term" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+                    {{- end }}
+                {{- end -}}
+            </div>
         </div>
     </li>
 {{ end }}
