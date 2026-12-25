@@ -1,4 +1,4 @@
-{{/* Context: dict "pages" <pages> "section" <bool: show section label, except for plain posts> */}}
+{{/* Context: dict "pages" <pages> "section" <bool: show section label on posts without a category> */}}
 <ul class="post-list">
 {{ range .pages }}
     {{- $section := partial "section-name" .Section }}
@@ -8,7 +8,7 @@
         <div>
             <a href="{{ .RelPermalink }}">{{ .Title }}</a>
             <div class="terms">
-                {{- if and $.section (ne .Section "post") }}{{ $shown = $shown | append (string $section) }}<span class="section">{{ $section }}</span>{{ end }}
+                {{- if and $.section (ne .Section "post") (not (.GetTerms "categories")) }}{{ $shown = $shown | append (string $section) }}<span class="section">{{ $section }}</span>{{ end }}
                 {{- $page := . }}
                 {{- range slice "categories" "series" }}
                     {{- range $page.GetTerms . }}
