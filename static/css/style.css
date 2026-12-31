@@ -150,6 +150,7 @@ h1, h2, h3, h4 { line-height: 1.35; letter-spacing: -0.015em; }
 /* chips */
 
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.chips.stacked { flex-direction: column; align-items: flex-start; }
 
 .chips a {
     display: inline-block;
