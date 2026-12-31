@@ -1,0 +1,21 @@
+{{- /* https://llmstxt.org : a plain Markdown map of the site for language models.
+       Only posts in site.Params.tech.series and site.Params.tech.categories are listed.
+       A post in a listed series is not repeated under its category. */ -}}
+{{- $seen := newScratch -}}
+# {{ site.Title }}
+
+> {{ site.Params.tech.llmsDescription | default site.Params.description }}
+
+- [소개]({{ "/about/" | absURL }})
+{{ range $group := slice (dict "taxonomy" "series" "terms" site.Params.tech.series) (dict "taxonomy" "categories" "terms" site.Params.tech.categories) }}
+{{- range $term := .terms }}
+{{- $page := site.GetPage (printf "/%s/%s" $group.taxonomy $term) }}
+{{- if not $page }}{{ errorf "params.tech.%s: no term %q" $group.taxonomy $term }}{{ else }}
+{{- $posts := slice }}
+{{- range $page.RegularPages.ByDate.Reverse }}{{ if not ($seen.Get .RelPermalink) }}{{ $posts = $posts | append . }}{{ $seen.Set .RelPermalink true }}{{ end }}{{ end }}
+{{- with $posts }}
+## {{ $page.LinkTitle | safeHTML }}
+{{ range . }}
+- [{{ .Title | safeHTML }}]({{ .Permalink }}): {{ .Date.Format "2006-01-02" }}, {{ .Description | default (.Plain | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 100 | htmlUnescape) | safeHTML }}
+{{- end }}
+{{ end }}{{ end }}{{ end }}{{ end -}}

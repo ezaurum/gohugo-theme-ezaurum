@@ -1,0 +1,14 @@
+{{- /* Whether a page belongs to the series and categories in site.Params.tech.
+       Used by seo.html; index.llms.txt lists the same terms. */ -}}
+{{- $tech := false -}}
+{{- with site.Params.tech -}}
+    {{- $terms := dict "series" .series "categories" .categories -}}
+    {{- if $.IsPage -}}
+        {{- range $plural, $names := $terms -}}
+            {{- range $.GetTerms $plural }}{{ if in $names .Title }}{{ $tech = true }}{{ end }}{{ end -}}
+        {{- end -}}
+    {{- else if eq $.Kind "term" -}}
+        {{- with index $terms $.Data.Plural }}{{ $tech = in . $.Title }}{{ end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $tech -}}
