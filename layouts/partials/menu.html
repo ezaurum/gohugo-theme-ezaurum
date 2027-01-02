@@ -1,6 +1,6 @@
 {{ $current := . }}
 <nav class="site-nav" aria-label="사이트 메뉴">
-    {{ range slice "post" "reading" "recipe" "bug" "retrospective" }}
+    {{ range slice "post" "reading" "retrospective" }}
         {{ with site.GetPage (printf "/%s" .) }}
         <a href="{{ .RelPermalink }}"{{ if or (eq $current .) ($current.IsDescendant .) }} aria-current="page"{{ end }}>{{ partial "section-name" .Section }}</a>
         {{ end }}
