@@ -6,7 +6,6 @@
 
 > {{ site.Params.tech.llmsDescription | default site.Params.description }}
 
-- [소개]({{ "/about/" | absURL }})
 {{ range $group := slice (dict "taxonomy" "series" "terms" site.Params.tech.series) (dict "taxonomy" "categories" "terms" site.Params.tech.categories) }}
 {{- range $term := .terms }}
 {{- $page := site.GetPage (printf "/%s/%s" $group.taxonomy $term) }}

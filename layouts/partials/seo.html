@@ -27,7 +27,7 @@
 {{- if and (not $image) (fileExists "static/icon-512.png") }}{{ $image = "/icon-512.png" }}{{ end -}}
 {{- with $image }}{{ $image = absURL . }}{{ end -}}
 {{- $author := site.Params.author | default "Ezaurum" -}}
-{{- $person := dict "@type" "Person" "name" $author "url" ("/about/" | absURL) -}}
+{{- $person := dict "@type" "Person" "name" $author "url" ("/" | absURL) -}}
 {{- with site.Params.sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end }}
     {{ with $desc }}<meta name="description" content="{{ . }}">{{ end }}
     <meta name="author" content="{{ $author }}">
